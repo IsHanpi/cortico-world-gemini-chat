@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "gemini_chat_send",
+      "description": "通过专属 Edge + CDP 向 Gemini 网页端（gemini.google.com）发送一条消息，等待输出稳定后返回最后一条 AI 回复。失败时直接报错返回，不自动重试。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "要发送给 Gemini 的完整消息内容（1–8000 字）。"
+          },
+          "conversationUrl": {
+            "type": "string",
+            "description": "可选：临时覆盖目标对话完整 URL（必须属于 https://gemini.google.com）。与 conversationId 同时提供时优先使用此项。"
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "可选：临时覆盖目标对话纯 ID，自动拼接为 https://gemini.google.com/app/<id>。"
+          }
+        },
+        "required": ["message"]
+      },
+      "tags": ["read"],
+      "summary": {
+        "zh": "向 Gemini 网页对话发送消息并返回最新 AI 回复。",
+        "en": "Sends one message to Gemini Web and returns the latest AI reply."
+      }
+    },
+    {
+      "name": "gemini_chat_status",
+      "description": "查看 Gemini 网页对话插件的启用状态、解析后的目标对话 URL/ID、CDP 端口、浏览器是否在线、上次登录检查结果与最近错误。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "tags": ["read"],
+      "summary": {
+        "zh": "查看 Gemini 网页对话插件状态。",
+        "en": "Shows Gemini Web Chat status and target conversation."
+      }
+    }
+  ]
+}

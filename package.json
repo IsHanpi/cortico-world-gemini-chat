@@ -1,0 +1,60 @@
+{
+  "name": "cortico-world-gemini-chat",
+  "version": "0.1.2",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "describe.json",
+    "README.md"
+  ],
+  "description": "独立的 Gemini 网页端对话 World 插件：通过专属 Edge + CDP 访问指定 Gemini 对话并抓取最后一条 AI 回复。",
+  "keywords": [
+    "cortico-world",
+    "cortico",
+    "coopanion",
+    "gemini",
+    "cdp"
+  ],
+  "license": "MIT",
+  "author": "IsHanpi",
+  "homepage": "https://github.com/IsHanpi/cortico-world-gemini-chat#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IsHanpi/cortico-world-gemini-chat.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "win32"
+  ],
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "Gemini 网页对话",
+    "webUiClient": "dist/webui.js",
+    "describe": "describe.json",
+    "tags": [
+      "internet",
+      "browser",
+      "unofficial-api",
+      "experimental",
+      "injection-risk"
+    ],
+    "locales": {
+      "zh": {
+        "displayName": "Gemini 网页对话",
+        "description": "只面向 Gemini 网页端（gemini.google.com）的独立对话 World：支持配置目标对话 URL 或 ID，通过专属 Edge + CDP 发送消息并读取最后一条 AI 回复。"
+      },
+      "en": {
+        "displayName": "Gemini Web Chat",
+        "description": "Standalone Gemini web chat World (gemini.google.com) using a dedicated Edge + CDP profile, supporting target conversation URL or ID."
+      }
+    }
+  }
+}
